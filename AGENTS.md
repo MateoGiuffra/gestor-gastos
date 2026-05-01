@@ -449,3 +449,8 @@ Implementation: Extends `YamlIntegration` (parallel to `TomlIntegration`):
 ---
 
 *This documentation should be updated whenever new integrations are added to maintain accuracy and completeness.*
+
+<!-- SPECKIT START -->
+For additional context about technologies to be used, project structure,
+shell commands, and other important information, read the current plan
+<!-- SPECKIT END -->
