@@ -15,7 +15,7 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Verify active branch is `010-fix-category-creation-validation`
+- [x] T001 Verify active branch is `010-fix-category-creation-validation`
 
 ---
 
@@ -23,7 +23,7 @@
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
-- [ ] T002 [P] Locate `CategoryValidation.ts` in `apps/api/src/domain/`
+- [x] T002 [P] Locate `CategoryValidation.ts` in `apps/api/src/domain/`
 
 ---
 
@@ -35,11 +35,11 @@
 
 ### Implementation for User Story 1
 
-- [ ] T003 [US1] Refactor `CreateCategorySchema` to include `body` wrapper in `apps/api/src/domain/CategoryValidation.ts`
-- [ ] T004 [US1] Refactor `UpdateCategorySchema` to include `body` wrapper in `apps/api/src/domain/CategoryValidation.ts`
-- [ ] T005 [US1] Ensure `CreateCategoryInput` type refers to inner body fields in `apps/api/src/domain/CategoryValidation.ts`
-- [ ] T006 [P] [US1] Verify `categoryRoutes.ts` uses the updated schema in `apps/api/src/interfaces/routes/categoryRoutes.ts`
-- [ ] T007 [US1] Verify successful category creation from frontend UI
+- [x] T003 [US1] Refactor `CreateCategorySchema` to include `body` wrapper in `apps/api/src/domain/CategoryValidation.ts`
+- [x] T004 [US1] Refactor `UpdateCategorySchema` to include `body` wrapper in `apps/api/src/domain/CategoryValidation.ts`
+- [x] T005 [US1] Ensure `CreateCategoryInput` type refers to inner body fields in `apps/api/src/domain/CategoryValidation.ts`
+- [x] T006 [P] [US1] Verify `categoryRoutes.ts` uses the updated schema in `apps/api/src/interfaces/routes/categoryRoutes.ts`
+- [x] T007 [US1] Verify successful category creation from frontend UI
 
 **Checkpoint**: User Story 1 should be fully functional and testable independently.
 
@@ -53,8 +53,8 @@
 
 ### Implementation for User Story 2
 
-- [ ] T008 [US2] Verify that submitting an empty form returns "Required" for each specific field (`name`, `type`) instead of a generic error.
-- [ ] T009 [P] [US2] Verify error response matches `AppException` structure defined in Constitution.
+- [x] T008 [US2] Verify that submitting an empty form returns "Required" for each specific field (`name`, `type`) instead of a generic error.
+- [x] T009 [P] [US2] Verify error response matches `AppException` structure defined in Constitution.
 
 ---
 
@@ -62,8 +62,8 @@
 
 **Purpose**: Final verification and cleanup.
 
-- [ ] T010 [P] Run `quickstart.md` validation steps in `specs/010-fix-category-creation-validation/quickstart.md`
-- [ ] T011 [P] Run `speckit-analyze` to ensure consistency
+- [x] T010 [P] Run `quickstart.md` validation steps in `specs/010-fix-category-creation-validation/quickstart.md`
+- [x] T011 [P] Run `speckit-analyze` to ensure consistency
 
 ---
 
