@@ -1,0 +1,139 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "logout": "Log out",
+    "logout_success": "Logged out",
+    "logout_desc": "Come back soon to keep managing your expenses.",
+    "generic_error": "An unexpected error occurred",
+    "refresh": "Refresh",
+    "error_loading": "Error loading data",
+    "retry": "Retry"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "welcome": "Welcome",
+      "subtitle": "Enter your credentials to continue",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Login",
+      "no_account": "Don't have an account?",
+      "register_link": "Sign up",
+      "success": "Login successful",
+      "success_desc": "Welcome back to your expense manager."
+    },
+    "register": {
+      "title": "Sign Up",
+      "welcome": "Create Account",
+      "subtitle": "Join our finance platform",
+      "username": "Username",
+      "username_placeholder": "Your name or alias",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account",
+      "has_account": "Already have an account?",
+      "login_link": "Sign in",
+      "success": "Account created successfully",
+      "success_desc": "You can now start organizing your finances."
+    }
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Validation Error",
+    "SERVER_ERROR": "Server Error",
+    "mapping": {
+      "Password must contain at least one uppercase letter": "Password must contain at least one uppercase letter",
+      "Password must contain at least one special character": "Password must contain at least one special character",
+      "Password must be at least 8 characters long": "Password must be at least 8 characters long",
+      "Invalid login credentials": "Invalid login credentials",
+      "User already exists": "User already exists"
+    }
+  },
+  "dashboard": {
+    "title": "Main Dashboard",
+    "period_label": "Current Period",
+    "total": "Total",
+    "no_data": "No data for this period",
+    "categories": "Categories",
+    "movements_type": {
+      "expenses": "Expenses",
+      "income": "Income"
+    },
+    "periods": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year",
+      "custom": "Period"
+    },
+    "custom_range": {
+      "title": "Select Period",
+      "start": "From",
+      "end": "To",
+      "apply": "Apply",
+      "edit": "Edit range"
+    },
+    "actions": {
+      "new_income": "New Income",
+      "new_expense": "New Expense",
+      "new_account": "New Account"
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "tabs": {
+      "expenses": "EXPENSES",
+      "income": "INCOME"
+    },
+    "create": {
+      "title": "New Category",
+      "name": "Name",
+      "type": "Type",
+      "color": "Color",
+      "icon": "Icon",
+      "submit": "Save",
+      "validation": {
+        "name_required": "Name is required",
+        "duplicate_name": "A category with this name already exists"
+      }
+    },
+    "icons": {
+      "gallery": "See more",
+      "search": "Search icon...",
+      "groups": {
+        "finanzas": "Finance",
+        "transporte": "Transport",
+        "compras": "Shopping",
+        "comida y bebida": "Food & Drink",
+        "casa": "Home",
+        "salud": "Health",
+        "belleza": "Beauty",
+        "entretenimiento": "Entertainment",
+        "cuentas": "Accounts",
+        "rutina": "Routine",
+        "relax": "Relax",
+        "educacion": "Education",
+        "familia/hijos": "Family/Children",
+        "granja": "Farm",
+        "otros": "Others"
+      }
+    }
+  },
+  "category_names": {
+    "Salud": "Health",
+    "Ocio": "Leisure",
+    "Casa": "Home",
+    "Café": "Coffee",
+    "Educación": "Education",
+    "Regalos": "Gifts",
+    "Alimentación": "Food",
+    "Familia": "Family",
+    "Rutina": "Routine",
+    "Transporte": "Transport",
+    "Gimnasio": "Gym",
+    "Monotributo": "Tax",
+    "Celular": "Mobile",
+    "Otros": "Others",
+    "Salario": "Salary",
+    "Interés": "Interest"
+  }
+}

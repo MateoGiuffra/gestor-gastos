@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+coverage/
+pnpm-lock.yaml
+.specify/
+.agents/
+specs/
+**/dist/
+**/node_modules/

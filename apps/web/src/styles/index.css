@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --background: 5, 16, 5;
+    --foreground: 255, 255, 255;
+    --primary: 16, 185, 129; /* Emerald 500 */
+    --accent: 255, 215, 0; /* Gold/Yellow */
+  }
+
+  body {
+    @apply bg-background text-foreground selection:bg-emerald-500/30 selection:text-emerald-200;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+  }
+
+  .animate-shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+  }
+
+  .animate-fade-in-down {
+    animation: fade-in-down 0.8s ease-out both;
+  }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glassmorphism scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+/* Sonner Custom Styling */
+[data-sonner-toast] {
+  @apply backdrop-blur-xl !important;
+  border-radius: 1.25rem !important;
+  padding: 1rem 1.25rem !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-sonner-toast] [data-title] {
+  @apply font-bold text-emerald-50 tracking-tight !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.4 !important;
+}
+
+[data-sonner-toast] [data-description] {
+  @apply font-medium text-emerald-500/70 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.5 !important;
+  margin-top: 4px !important;
+}
+
+[data-sonner-toast][data-type="error"] {
+  @apply border-red-500/20 bg-red-500/5 !important;
+}
+
+[data-sonner-toast][data-type="success"] {
+  @apply border-emerald-500/20 bg-emerald-500/5 !important;
+}

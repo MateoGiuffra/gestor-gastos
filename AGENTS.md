@@ -452,5 +452,6 @@ Implementation: Extends `YamlIntegration` (parallel to `TomlIntegration`):
 
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
+shell commands, and other important information, read the implementation plan:
+[specs/009-fix-icons-asset-source/plan.md](file:///e:/proyectos/proyectos-2025/js-ts/gestor-gastos/specs/009-fix-icons-asset-source/plan.md)
 <!-- SPECKIT END -->

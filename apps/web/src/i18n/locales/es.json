@@ -1,0 +1,143 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "logout": "Cerrar sesión",
+    "logout_success": "Sesión cerrada",
+    "logout_desc": "Vuelve pronto para seguir gestionando tus gastos.",
+    "generic_error": "Ha ocurrido un error inesperado",
+    "refresh": "Actualizar",
+    "error_loading": "Error al cargar datos",
+    "retry": "Reintentar",
+    "saving": "Guardando..."
+  },
+  "auth": {
+    "login": {
+      "title": "Ingresar",
+      "welcome": "Bienvenido",
+      "subtitle": "Ingresa tus credenciales para continuar",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Entrar",
+      "no_account": "¿No tienes cuenta?",
+      "register_link": "Regístrate",
+      "success": "Sesión iniciada con éxito",
+      "success_desc": "Bienvenido de nuevo a tu gestor de gastos."
+    },
+    "register": {
+      "title": "Registrarse",
+      "welcome": "Crear Cuenta",
+      "subtitle": "Únete a nuestra plataforma de finanzas",
+      "username": "Nombre de Usuario",
+      "username_placeholder": "Tu nombre o alias",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Crear cuenta",
+      "has_account": "¿Ya tienes cuenta?",
+      "login_link": "Inicia sesión",
+      "success": "Cuenta creada con éxito",
+      "success_desc": "Ya puedes empezar a organizar tus finanzas."
+    }
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Error de validación",
+    "SERVER_ERROR": "Error del servidor",
+    "mapping": {
+      "Password must contain at least one uppercase letter": "La contraseña debe contener al menos una letra mayúscula",
+      "Password must contain at least one special character": "La contraseña debe contener al menos un carácter especial",
+      "Password must be at least 8 characters long": "La contraseña debe tener al menos 8 caracteres",
+      "Invalid login credentials": "Credenciales de acceso inválidas",
+      "User already exists": "El usuario ya existe"
+    }
+  },
+  "dashboard": {
+    "title": "Panel Principal",
+    "period_label": "Período actual",
+    "total": "Total",
+    "no_data": "No hay datos para este período",
+    "categories": "Categorías",
+    "movements_type": {
+      "expenses": "Gastos",
+      "income": "Ingresos"
+    },
+    "periods": {
+      "day": "Día",
+      "week": "Semana",
+      "month": "Mes",
+      "year": "Año",
+      "custom": "Período"
+    },
+    "custom_range": {
+      "title": "Seleccionar Período",
+      "start": "Desde",
+      "end": "Hasta",
+      "apply": "Aplicar",
+      "edit": "Editar rango"
+    },
+    "actions": {
+      "new_income": "Nuevo Ingreso",
+      "new_expense": "Nuevo Gasto",
+      "new_account": "Nueva Cuenta"
+    }
+  },
+  "categories": {
+    "title": "Categorías",
+    "tabs": {
+      "expenses": "GASTOS",
+      "income": "INGRESOS"
+    },
+    "create": {
+      "title": "Nueva Categoría",
+      "name": "Nombre",
+      "type": "Tipo",
+      "color": "Color",
+      "icon": "Icono",
+      "submit": "Guardar",
+      "validation": {
+        "name_required": "El nombre es obligatorio",
+        "duplicate_name": "Ya existe una categoría con ese nombre"
+      },
+      "preview": "Vista Previa",
+      "success": "Categoría creada correctamente"
+    },
+    "icons": {
+      "gallery": "Ver más",
+      "search": "Buscar icono...",
+      "no_results": "No se encontraron iconos",
+      "groups": {
+        "finanzas": "Finanzas",
+        "transporte": "Transporte",
+        "compras": "Compras",
+        "comida y bebida": "Comida y Bebida",
+        "casa": "Casa",
+        "salud": "Salud",
+        "belleza": "Belleza",
+        "entretenimiento": "Entretenimiento",
+        "cuentas": "Cuentas",
+        "rutina": "Rutina",
+        "relax": "Relax",
+        "educacion": "Educación",
+        "familia/hijos": "Familia/Hijos",
+        "granja": "Granja",
+        "otros": "Otros"
+      }
+    }
+  },
+  "category_names": {
+    "Salud": "Salud",
+    "Ocio": "Ocio",
+    "Casa": "Casa",
+    "Café": "Café",
+    "Educación": "Educación",
+    "Regalos": "Regalos",
+    "Alimentación": "Alimentación",
+    "Familia": "Familia",
+    "Rutina": "Rutina",
+    "Transporte": "Transporte",
+    "Gimnasio": "Gimnasio",
+    "Monotributo": "Monotributo",
+    "Celular": "Celular",
+    "Otros": "Otros",
+    "Salario": "Salario",
+    "Interés": "Interés"
+  }
+}

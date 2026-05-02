@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String             @id @default(uuid())
+  email          String             @unique
+  username       String             @unique
+  passwordHash   String             @map("password_hash")
+  failedAttempts Int                @default(0) @map("failed_attempts")
+  lockedUntil    DateTime?          @map("locked_until")
+  accounts       FinancialAccount[]
+  categories     Category[]
+  createdAt      DateTime           @default(now()) @map("created_at")
+  updatedAt      DateTime           @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model FinancialAccount {
+  id           String        @id @default(uuid())
+  userId       String        @map("user_id")
+  user         User          @relation(fields: [userId], references: [id])
+  name         String
+  type         AccountType
+  balance      Decimal       @default(0) @db.Decimal(20, 2)
+  currency     String        @default("ARS")
+  transactions Transaction[]
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  @@map("financial_accounts")
+}
+
+model Transaction {
+  id          String           @id @default(uuid())
+  accountId   String           @map("account_id")
+  account     FinancialAccount @relation(fields: [accountId], references: [id])
+  categoryId  String           @map("category_id")
+  category    Category         @relation(fields: [categoryId], references: [id])
+  amount      Decimal          @db.Decimal(20, 2)
+  date        DateTime         @default(now())
+  description String?
+  metadata    Json             @default("{}")
+  tags        Tag[]            @relation("TransactionTags")
+  createdAt   DateTime         @default(now()) @map("created_at")
+
+  @@map("transactions")
+}
+
+model Category {
+  id           String        @id @default(uuid())
+  name         String
+  type         CategoryType
+  icon         String?
+  color        String?       @default("#64748b")
+  userId       String?       @map("user_id")
+  user         User?         @relation(fields: [userId], references: [id])
+  transactions Transaction[]
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  @@unique([name, type, userId])
+  @@map("categories")
+}
+
+model Tag {
+  id           String        @id @default(uuid())
+  name         String        @unique
+  transactions Transaction[] @relation("TransactionTags")
+
+  @@map("tags")
+}
+
+enum AccountType {
+  CASH
+  BANK
+  WALLET
+}
+
+enum CategoryType {
+  INCOME
+  EXPENSE
+}
