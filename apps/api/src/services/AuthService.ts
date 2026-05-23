@@ -7,9 +7,13 @@ import {
   InvalidCredentialsException,
   AccountLockedException,
 } from "../domain/exceptions/DomainExceptions";
+import { AccountService } from "./AccountService";
 
 export class AuthService {
-  constructor(private readonly userRepository: UserRepository) {}
+  constructor(
+    private readonly userRepository: UserRepository,
+    private readonly accountService: AccountService
+  ) {}
 
   /**
    * Registers a new user.
@@ -41,6 +45,10 @@ export class AuthService {
       failedAttempts: 0,
       lockedUntil: null,
     });
+
+    // Automatically create a default "Principal" account for the new user
+    await this.accountService.createDefaultAccount(user.id);
+
     return user;
   }
 

@@ -28,7 +28,8 @@ model User {
 model FinancialAccount {
   id           String        @id @default(uuid())
   userId       String        @map("user_id")
-  user         User          @relation(fields: [userId], references: [id])
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isMain       Boolean       @default(false) @map("is_main")
   name         String
   type         AccountType
   balance      Decimal       @default(0) @db.Decimal(20, 2)
@@ -43,7 +44,7 @@ model FinancialAccount {
 model Transaction {
   id          String           @id @default(uuid())
   accountId   String           @map("account_id")
-  account     FinancialAccount @relation(fields: [accountId], references: [id])
+  account     FinancialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
   categoryId  String           @map("category_id")
   category    Category         @relation(fields: [categoryId], references: [id])
   amount      Decimal          @db.Decimal(20, 2)

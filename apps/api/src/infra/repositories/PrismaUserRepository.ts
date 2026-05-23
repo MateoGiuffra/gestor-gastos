@@ -29,6 +29,14 @@ export class PrismaUserRepository implements UserRepository {
         passwordHash: data.passwordHash,
         failedAttempts: data.failedAttempts || 0,
         lockedUntil: data.lockedUntil || null,
+        accounts: {
+          create: {
+            name: "Principal",
+            type: "CASH",
+            balance: 0,
+            currency: "ARS"
+          }
+        }
       },
     });
     return this.mapToDomain(user);

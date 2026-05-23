@@ -1,5 +1,5 @@
 import { CategoryType } from "@prisma/client";
-import { DashboardSummaryRow, TransactionRepository } from "../../domain/TransactionRepository";
+import { CreateTransactionData, DashboardSummaryRow, TransactionData, TransactionRepository } from "../../domain/TransactionRepository";
 import { prisma } from "../prisma";
 
 export class PrismaTransactionRepository implements TransactionRepository {
@@ -53,5 +53,68 @@ export class PrismaTransactionRepository implements TransactionRepository {
         count: group._count._all
       };
     }).sort((a, b) => b.amount - a.amount);
+  }
+
+  async create(data: CreateTransactionData): Promise<TransactionData> {
+    const { tags, userId, type, ...rest } = data;
+    
+    const transaction = await prisma.$transaction(async (tx) => {
+      const t = await tx.transaction.create({
+        data: {
+          ...rest,
+          tags: tags ? {
+            connectOrCreate: tags.map(name => ({
+              where: { name },
+              create: { name }
+            }))
+          } : undefined
+        }
+      });
+
+      // Update account balance
+      // If EXPENSE, decrease balance. If INCOME, increase balance.
+      const amountChange = type === 'EXPENSE' ? -data.amount : data.amount;
+      await tx.financialAccount.update({
+        where: { id: data.accountId },
+        data: {
+          balance: {
+            increment: amountChange
+          }
+        }
+      });
+
+      return t;
+    });
+
+    return {
+      id: transaction.id,
+      amount: Number(transaction.amount),
+      type,
+      categoryId: transaction.categoryId,
+      accountId: transaction.accountId,
+      date: transaction.date,
+      description: transaction.description,
+      userId,
+      createdAt: transaction.createdAt,
+      updatedAt: transaction.createdAt, // Transaction has no updatedAt; use createdAt as fallback
+    };
+  }
+
+  async findLatestDate(userId: string): Promise<Date | null> {
+    const latest = await prisma.transaction.findFirst({
+      where: {
+        account: {
+          userId
+        }
+      },
+      orderBy: {
+        date: 'desc'
+      },
+      select: {
+        date: true
+      }
+    });
+    
+    return latest?.date || null;
   }
 }

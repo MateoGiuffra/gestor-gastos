@@ -7,7 +7,9 @@
     "generic_error": "An unexpected error occurred",
     "refresh": "Refresh",
     "error_loading": "Error loading data",
-    "retry": "Retry"
+    "retry": "Retry",
+    "saving": "Saving...",
+    "cancel": "Cancel"
   },
   "auth": {
     "login": {
@@ -91,9 +93,11 @@
       "color": "Color",
       "icon": "Icon",
       "submit": "Save",
+      "preview": "Preview",
       "validation": {
         "name_required": "Name is required",
-        "duplicate_name": "A category with this name already exists"
+        "duplicate_name": "A category with this name already exists",
+        "icon_required": "You must select an icon"
       }
     },
     "icons": {
@@ -135,5 +139,66 @@
     "Otros": "Others",
     "Salario": "Salary",
     "Interés": "Interest"
+  },
+  "transactions": {
+    "modal": {
+      "title": "New Transaction",
+      "all_categories": "All Categories",
+      "tabs": {
+        "expense": "Expense",
+        "income": "Income"
+      },
+      "amount": "Amount",
+      "category": "Category",
+      "date": "Date",
+      "tags": "Tags",
+      "comment": "Comment",
+      "save": "Save",
+      "cancel": "Cancel",
+      "more_categories": "More",
+      "add_tag": "Add tag",
+      "success": "Transaction recorded successfully",
+      "date_actions": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "latest": "Last entry"
+      },
+      "validation": {
+        "amount_required": "Amount is required",
+        "amount_positive": "Amount must be greater than 0",
+        "amount_max": "Amount too high",
+        "category_required": "Category is required",
+        "date_required": "Date is required",
+        "comment_max": "Comment cannot exceed 2000 characters"
+      }
+    }
+  },
+  "accounts": {
+    "title": "My Accounts",
+    "subtitle": "Select an account to activate it",
+    "add_account": "New account",
+    "no_account": "No account",
+    "no_active_account": "No active account selected",
+    "main_badge": "Main",
+    "active_badge": "Active",
+    "selected": "Account {{name}} selected",
+    "cannot_delete_main": "You cannot delete the main account",
+    "cannot_delete_last": "You must keep at least one account",
+    "confirm_delete": "Are you sure you want to delete account {{name}}? All its transactions will be deleted.",
+    "delete_success": "Account deleted successfully",
+    "delete_error": "Error deleting account",
+    "create_title": "New Account",
+    "create_name_label": "Name",
+    "create_name_placeholder": "E.g. Cash, Bank, Card...",
+    "create_type_label": "Account type",
+    "create_balance_label": "Initial balance (optional)",
+    "create_submit": "Create account",
+    "create_success": "Account created successfully",
+    "create_error": "Error creating account",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "wallet": "Wallet"
+    }
   }
 }

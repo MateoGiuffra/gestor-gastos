@@ -6,7 +6,10 @@ export class PrismaCategoryRepository implements CategoryRepository {
   async findByUser(userId: string): Promise<CategoryData[]> {
     return prisma.category.findMany({
       where: {
-        userId,
+        OR: [
+          { userId },
+          { userId: null },
+        ],
       },
       orderBy: {
         name: 'asc',

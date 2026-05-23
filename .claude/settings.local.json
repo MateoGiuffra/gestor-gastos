@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm -C apps/web exec tsc --noEmit)",
+      "Bash(pnpm -C apps/api exec tsc --noEmit)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}

@@ -34,17 +34,17 @@ const AuthForm = () => {
       navigate('/');
     } catch (err: any) {
       const data = err.response?.data;
-      
+
       // Map API errorCode to a translated generic category (Validation, Server, etc)
       const errorCategory = data?.errorCode ? t(`errors.${data.errorCode}`) : t('common.generic_error');
-      
+
       // Map specific error messages from the mapping record
       const detail = data?.errors?.map((e: any) => {
         // Try to translate the message, if not found use original
         const translated = t(`errors.mapping.${e.message}`);
         return translated !== `errors.mapping.${e.message}` ? translated : e.message;
       }).join('. ') || (data?.message ? (t(`errors.mapping.${data.message}`) !== `errors.mapping.${data.message}` ? t(`errors.mapping.${data.message}`) : data.message) : '');
-      
+
       toast.error(errorCategory, {
         description: detail,
         duration: 5000,
@@ -103,6 +103,7 @@ const AuthForm = () => {
             onChange={(e) => setPassword(e.target.value)}
             required
             minLength={8}
+            showPasswordToggle
           />
 
           <button

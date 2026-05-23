@@ -2,7 +2,7 @@ import i18n from "@/i18n/config";
 import axios from "axios";
 import { toast } from "sonner";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
+const API_URL = "/api";
 
 export const api = axios.create({
   baseURL: API_URL,

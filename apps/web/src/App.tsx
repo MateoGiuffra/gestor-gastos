@@ -1,6 +1,7 @@
 import Layout from '@/components/Layout';
 import Dashboard from '@/pages/Dashboard';
 import Categories from '@/pages/Categories';
+import AccountsPage from '@/pages/AccountsPage';
 import Login from '@/pages/Login';
 import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
@@ -30,7 +31,7 @@ function App() {
           }
         >
           <Route index element={<Dashboard />} />
-          <Route path="accounts" element={<div>Accounts Page</div>} />
+          <Route path="accounts" element={<AccountsPage />} />
           <Route path="transactions" element={<div>Transactions Page</div>} />
           <Route path="categories" element={<Categories />} />
         </Route>

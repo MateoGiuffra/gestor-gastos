@@ -9,7 +9,7 @@ export class CategoryController {
   public getCategories = async (req: Request, res: Response, next: NextFunction) => {
     try {
       const user = (req as any).user;
-      const categories = await this.categoryService.getCategories(user.userId);
+      const categories = await this.categoryService.getCategories(user.id);
 
       return res.status(HTTP_STATUS.OK).json({
         status: RESPONSE_STATUS.SUCCESS,
@@ -23,7 +23,8 @@ export class CategoryController {
   public createCategory = async (req: Request, res: Response, next: NextFunction) => {
     try {
       const user = (req as any).user;
-      const category = await this.categoryService.createCategory(user.userId, req.body);
+      const category = await this.categoryService.createCategory(user.id, req.body);
+
 
       return res.status(HTTP_STATUS.CREATED).json({
         status: RESPONSE_STATUS.SUCCESS,

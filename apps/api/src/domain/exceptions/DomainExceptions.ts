@@ -48,3 +48,15 @@ export class CategoryAlreadyExistsException extends ConflictException {
     super(`Category '${name}' already exists`, ERROR_CODES.CATEGORY_ALREADY_EXISTS);
   }
 }
+
+export class AccountNotFoundException extends NotFoundException {
+  constructor(id: string) {
+    super(`Account with id '${id}' not found`, ERROR_CODES.NOT_FOUND);
+  }
+}
+
+export class AccountCannotBeDeletedException extends ForbiddenException {
+  constructor(reason: string) {
+    super(reason, ERROR_CODES.FORBIDDEN);
+  }
+}

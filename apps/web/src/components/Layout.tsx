@@ -1,9 +1,9 @@
-import React from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ReceiptText, WalletCards, LogOut, Grid2X2 } from 'lucide-react';
 import { clsx } from 'clsx';
-import { LanguageSelector } from './layout/LanguageSelector';
+import { Grid2X2, LayoutDashboard, LogOut, WalletCards } from 'lucide-react';
+import React from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import FloatingActionButton from './layout/FloatingActionButton';
+import { LanguageSelector } from './layout/LanguageSelector';
 
 const Layout: React.FC = () => {
   const location = useLocation();
@@ -11,7 +11,6 @@ const Layout: React.FC = () => {
   const menuItems = [
     { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
     { icon: WalletCards, label: 'Cuentas', path: '/accounts' },
-    { icon: ReceiptText, label: 'Transacciones', path: '/transactions' },
     { icon: Grid2X2, label: 'Categorías', path: '/categories' },
   ];
 
@@ -33,8 +32,8 @@ const Layout: React.FC = () => {
               to={item.path}
               className={clsx(
                 "flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200",
-                location.pathname === item.path 
-                  ? "bg-primary/10 text-primary font-medium" 
+                location.pathname === item.path
+                  ? "bg-primary/10 text-primary font-medium"
                   : "text-white/60 hover:bg-white/5 hover:text-white"
               )}
             >

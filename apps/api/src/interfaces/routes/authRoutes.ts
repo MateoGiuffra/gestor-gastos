@@ -1,7 +1,9 @@
 import { Router } from "express";
 import { AuthController } from "../controllers/AuthController";
 import { AuthService } from "../../services/AuthService";
+import { AccountService } from "../../services/AccountService";
 import { PrismaUserRepository } from "../../infra/repositories/PrismaUserRepository";
+import { PrismaFinancialAccountRepository } from "../../infra/repositories/PrismaFinancialAccountRepository";
 import { validateRequest } from "../middleware/validateRequest";
 import { registerSchema, loginSchema } from "../validators/authValidators";
 import { authMiddleware } from "../middleware/authMiddleware";
@@ -10,7 +12,9 @@ const router: Router = Router();
 
 // Dependency Injection
 const userRepository = new PrismaUserRepository();
-const authService = new AuthService(userRepository);
+const accountRepository = new PrismaFinancialAccountRepository();
+const accountService = new AccountService(accountRepository);
+const authService = new AuthService(userRepository, accountService);
 const authController = new AuthController(authService);
 
 /**

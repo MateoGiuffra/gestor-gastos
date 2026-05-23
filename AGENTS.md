@@ -453,5 +453,5 @@ Implementation: Extends `YamlIntegration` (parallel to `TomlIntegration`):
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the implementation plan:
-[specs/010-fix-category-creation-validation/plan.md](file:///e:/proyectos/proyectos-2025/js-ts/gestor-gastos/specs/010-fix-category-creation-validation/plan.md)
+[specs/014-admin-user-bootstrap/plan.md](file:///e:/proyectos/proyectos-2025/js-ts/gestor-gastos/specs/014-admin-user-bootstrap/plan.md)
 <!-- SPECKIT END -->
