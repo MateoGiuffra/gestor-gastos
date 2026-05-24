@@ -1,0 +1,226 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "logout": "Log out",
+    "logout_success": "Logged out",
+    "logout_desc": "Come back soon to keep managing your expenses.",
+    "generic_error": "An unexpected error occurred",
+    "refresh": "Refresh",
+    "error_loading": "Error loading data",
+    "retry": "Retry",
+    "saving": "Saving...",
+    "processing": "Processing...",
+    "cancel": "Cancel"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "welcome": "Welcome",
+      "subtitle": "Enter your credentials to continue",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Login",
+      "no_account": "Don't have an account?",
+      "register_link": "Sign up",
+      "success": "Login successful",
+      "success_desc": "Welcome back to your expense manager."
+    },
+    "register": {
+      "title": "Sign Up",
+      "welcome": "Create Account",
+      "subtitle": "Join our finance platform",
+      "username": "Username",
+      "username_placeholder": "Your name or alias",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account",
+      "has_account": "Already have an account?",
+      "login_link": "Sign in",
+      "success": "Account created successfully",
+      "success_desc": "You can now start organizing your finances."
+    }
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Validation Error",
+    "SERVER_ERROR": "Server Error",
+    "mapping": {
+      "Password must contain at least one uppercase letter": "Password must contain at least one uppercase letter",
+      "Password must contain at least one special character": "Password must contain at least one special character",
+      "Password must be at least 8 characters long": "Password must be at least 8 characters long",
+      "Invalid login credentials": "Invalid login credentials",
+      "User already exists": "User already exists"
+    }
+  },
+  "dashboard": {
+    "title": "Main Dashboard",
+    "period_label": "Current Period",
+    "total": "Total",
+    "no_data": "No data for this period",
+    "categories": "Categories",
+    "movements_type": {
+      "expenses": "Expenses",
+      "income": "Income"
+    },
+    "periods": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year",
+      "custom": "Period"
+    },
+    "custom_range": {
+      "title": "Select Period",
+      "start": "From",
+      "end": "To",
+      "apply": "Apply",
+      "edit": "Edit range"
+    },
+    "actions": {
+      "new_income": "New Income",
+      "new_expense": "New Expense",
+      "new_account": "New Account"
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "tabs": {
+      "expenses": "EXPENSES",
+      "income": "INCOME"
+    },
+    "create": {
+      "title": "New Category",
+      "name": "Name",
+      "type": "Type",
+      "color": "Color",
+      "icon": "Icon",
+      "submit": "Save",
+      "preview": "Preview",
+      "validation": {
+        "name_required": "Name is required",
+        "duplicate_name": "A category with this name already exists",
+        "icon_required": "You must select an icon"
+      }
+    },
+    "icons": {
+      "gallery": "See more",
+      "search": "Search icon...",
+      "groups": {
+        "finanzas": "Finance",
+        "transporte": "Transport",
+        "compras": "Shopping",
+        "comida y bebida": "Food & Drink",
+        "casa": "Home",
+        "salud": "Health",
+        "belleza": "Beauty",
+        "entretenimiento": "Entertainment",
+        "cuentas": "Accounts",
+        "rutina": "Routine",
+        "relax": "Relax",
+        "educacion": "Education",
+        "familia/hijos": "Family/Children",
+        "granja": "Farm",
+        "otros": "Others"
+      }
+    }
+  },
+  "category_names": {
+    "Salud": "Health",
+    "Ocio": "Leisure",
+    "Casa": "Home",
+    "Café": "Coffee",
+    "Educación": "Education",
+    "Regalos": "Gifts",
+    "Alimentación": "Food",
+    "Familia": "Family",
+    "Rutina": "Routine",
+    "Transporte": "Transport",
+    "Gimnasio": "Gym",
+    "Monotributo": "Tax",
+    "Celular": "Mobile",
+    "Otros": "Others",
+    "Salario": "Salary",
+    "Interés": "Interest"
+  },
+  "transactions": {
+    "modal": {
+      "title": "New Transaction",
+      "all_categories": "All Categories",
+      "tabs": {
+        "expense": "Expense",
+        "income": "Income"
+      },
+      "amount": "Amount",
+      "category": "Category",
+      "date": "Date",
+      "tags": "Tags",
+      "comment": "Comment",
+      "save": "Save",
+      "cancel": "Cancel",
+      "more_categories": "More",
+      "add_tag": "Add tag",
+      "success": "Transaction recorded successfully",
+      "date_actions": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "latest": "Last entry"
+      },
+      "validation": {
+        "amount_required": "Amount is required",
+        "amount_positive": "Amount must be greater than 0",
+        "amount_max": "Amount too high",
+        "category_required": "Category is required",
+        "date_required": "Date is required",
+        "comment_max": "Comment cannot exceed 2000 characters"
+      }
+    }
+  },
+  "import": {
+    "title": "Import",
+    "subtitle": "Upload files to create expenses automatically",
+    "sube": {
+      "description": "Upload a SUBE card statement PDF to create Transport expenses",
+      "dropzone": "Drop your PDF here or click to select",
+      "max_size": "max. 10 MB",
+      "account_label": "Destination account",
+      "select_account_placeholder": "Select an account",
+      "select_file": "Select a PDF file",
+      "select_account": "Select a destination account",
+      "pdf_only": "Only PDF files are allowed",
+      "upload": "Process PDF",
+      "success": "Created {{count}} SUBE expenses",
+      "result_title": "Processed successfully",
+      "created": "expenses created",
+      "skipped": "skipped",
+      "warnings": "Warnings",
+      "upload_another": "Upload another PDF"
+    }
+  },
+  "accounts": {
+    "title": "My Accounts",
+    "subtitle": "Select an account to activate it",
+    "add_account": "New account",
+    "no_account": "No account",
+    "no_active_account": "No active account selected",
+    "main_badge": "Main",
+    "active_badge": "Active",
+    "selected": "Account {{name}} selected",
+    "cannot_delete_main": "You cannot delete the main account",
+    "cannot_delete_last": "You must keep at least one account",
+    "confirm_delete": "Are you sure you want to delete account {{name}}? All its transactions will be deleted.",
+    "delete_success": "Account deleted successfully",
+    "delete_error": "Error deleting account",
+    "create_title": "New Account",
+    "create_name_label": "Name",
+    "create_name_placeholder": "E.g. Cash, Bank, Card...",
+    "create_type_label": "Account type",
+    "create_balance_label": "Initial balance (optional)",
+    "create_submit": "Create account",
+    "create_success": "Account created successfully",
+    "create_error": "Error creating account",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "wallet": "Wallet"
+    }
+  }
+}
