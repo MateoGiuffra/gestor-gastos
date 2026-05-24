@@ -26,7 +26,7 @@ const TagModal: React.FC<TagModalProps> = ({ isOpen, onClose, tags, selectedTag,
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-sm bg-[#0a0f0a] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
+            className="relative w-full max-w-sm bg-[#12121a] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
           >
             <div className="flex items-center justify-between p-6 border-b border-white/10">
               <h3 className="text-xl font-bold text-white">Filtrar por Tag</h3>
@@ -43,7 +43,7 @@ const TagModal: React.FC<TagModalProps> = ({ isOpen, onClose, tags, selectedTag,
                   onClick={() => { onSelect(''); onClose(); }}
                   className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                     selectedTag === ''
-                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/40'
+                      ? 'bg-indigo-500/15 text-indigo-400 border border-indigo-500/40'
                       : 'text-white/60 hover:bg-white/5 hover:text-white border border-transparent'
                   }`}
                 >
@@ -58,7 +58,7 @@ const TagModal: React.FC<TagModalProps> = ({ isOpen, onClose, tags, selectedTag,
                     onClick={() => { onSelect(t.name); onClose(); }}
                     className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                       selectedTag === t.name
-                        ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/40'
+                        ? 'bg-indigo-500/15 text-indigo-400 border border-indigo-500/40'
                         : 'text-white/60 hover:bg-white/5 hover:text-white border border-transparent'
                     }`}
                   >

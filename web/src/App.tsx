@@ -14,7 +14,7 @@ function App() {
 
   if (isInitializing) {
     return (
-      <div className="min-h-screen bg-[#050805] flex items-center justify-center text-emerald-500">
+      <div className="min-h-screen flex items-center justify-center text-indigo-400">
         Cargando...
       </div>
     );

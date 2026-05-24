@@ -21,7 +21,7 @@ const Layout: React.FC = () => {
       {/* Sidebar */}
       <aside className="w-64 border-r border-white/10 flex flex-col p-6 hidden md:flex">
         <div className="flex items-center gap-3 mb-10 px-2">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-black">
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-slate-900">
             <WalletCards size={20} />
           </div>
           <span className="font-bold text-xl tracking-tight">Gastos AR</span>
@@ -45,7 +45,7 @@ const Layout: React.FC = () => {
           ))}
         </nav>
 
-        <button className="flex items-center gap-3 px-4 py-3 text-white/40 hover:text-expense transition-colors mt-auto">
+        <button className="flex items-center gap-3 px-4 py-3 text-white/40 hover:text-red-400 transition-colors mt-auto">
           <LogOut size={20} />
           Cerrar Sesión
         </button>

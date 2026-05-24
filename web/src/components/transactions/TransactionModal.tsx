@@ -31,7 +31,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
             onClick={() => setActiveTab('EXPENSE')}
             className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-all ${
               activeTab === 'EXPENSE'
-                ? 'bg-red-500/20 text-red-400 border border-red-500/30'
+                ? 'bg-white/10 text-foreground border border-white/20'
                 : 'text-white/60 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -42,7 +42,7 @@ const TransactionModal: React.FC<TransactionModalProps> = ({
             onClick={() => setActiveTab('INCOME')}
             className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-all ${
               activeTab === 'INCOME'
-                ? 'bg-green-500/20 text-green-400 border border-green-500/30'
+                ? 'bg-secondary/15 text-secondary border border-secondary/30'
                 : 'text-white/60 hover:text-white hover:bg-white/5'
             }`}
           >

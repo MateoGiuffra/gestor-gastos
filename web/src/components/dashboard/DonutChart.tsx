@@ -12,21 +12,20 @@ interface CategoryData {
 interface DonutChartProps {
   data: CategoryData[];
   totalAmount: number;
-  currency?: string;
 }
 
 const COLORS = [
-  '#10b981', // emerald-500
-  '#3b82f6', // blue-500
+  '#818cf8', // indigo-400
+  '#2dd4bf', // teal-400
   '#f59e0b', // amber-500
-  '#ef4444', // red-500
-  '#8b5cf6', // violet-500
-  '#ec4899', // pink-500
-  '#06b6d4', // cyan-500
-  '#f97316', // orange-500
+  '#a78bfa', // violet-400
+  '#fb923c', // orange-400
+  '#38bdf8', // sky-400
+  '#f472b6', // pink-400
+  '#fb7185', // rose-400
 ];
 
-const DonutChart: React.FC<DonutChartProps> = ({ data, totalAmount, currency = '$' }) => {
+const DonutChart: React.FC<DonutChartProps> = ({ data, totalAmount }) => {
   const { t } = useTranslation();
 
   const formattedTotal = new Intl.NumberFormat('es-AR', {
@@ -55,7 +54,7 @@ const DonutChart: React.FC<DonutChartProps> = ({ data, totalAmount, currency = '
           </Pie>
           <Tooltip 
             contentStyle={{ 
-              backgroundColor: '#0d150d', 
+              backgroundColor: '#12121a', 
               border: '1px solid rgba(255,255,255,0.1)',
               borderRadius: '8px',
               fontSize: '12px'

@@ -14,7 +14,7 @@ const FloatingActionButton: React.FC = () => {
     { 
       icon: ArrowUpRight, 
       label: t('dashboard.actions.new_income'), 
-      color: 'bg-income', 
+      color: 'bg-secondary', 
       onClick: () => {
         setModalType('INCOME');
         setModalOpen(true);
@@ -23,7 +23,7 @@ const FloatingActionButton: React.FC = () => {
     { 
       icon: ArrowDownLeft, 
       label: t('dashboard.actions.new_expense'), 
-      color: 'bg-expense', 
+      color: 'bg-white/15', 
       onClick: () => {
         setModalType('EXPENSE');
         setModalOpen(true);
@@ -45,10 +45,11 @@ const FloatingActionButton: React.FC = () => {
                  </span>
                  <button
                    onClick={() => { action.onClick(); setIsOpen(false); }}
-                   className={clsx(
-                     "w-12 h-12 rounded-full flex items-center justify-center text-black shadow-lg hover:scale-110 transition-transform",
-                     action.color
-                   )}
+                    className={clsx(
+                      "w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform",
+                      action.color,
+                      action.color === 'bg-primary' ? 'text-slate-900' : 'text-white'
+                    )}
                  >
                    <action.icon size={20} />
                  </button>
@@ -61,8 +62,8 @@ const FloatingActionButton: React.FC = () => {
         <button
           onClick={() => setIsOpen(!isOpen)}
           className={clsx(
-            "w-14 h-14 rounded-full flex items-center justify-center text-black shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95",
-            isOpen ? "bg-white rotate-45" : "bg-primary shadow-primary/20"
+            "w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95",
+            isOpen ? "bg-white text-black rotate-45" : "bg-primary text-slate-900 shadow-primary/20"
           )}
         >
           <Plus size={24} className={clsx("transition-transform duration-300", isOpen && "rotate-45")} />

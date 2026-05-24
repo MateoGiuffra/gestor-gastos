@@ -37,7 +37,7 @@ const CategoryList: React.FC<CategoryListProps> = ({ categories }) => {
     <div className="space-y-5 mt-4">
       {sortedCategories.map((cat, index) => (
         <div key={cat.id} className="group flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-emerald-500/10 group-hover:text-emerald-500 transition-colors">
+          <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-indigo-500/10 group-hover:text-indigo-400 transition-colors">
             {getIcon(cat.icon)}
           </div>
           
@@ -53,7 +53,7 @@ const CategoryList: React.FC<CategoryListProps> = ({ categories }) => {
             
             <div className="relative h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
               <div 
-                className="absolute top-0 left-0 h-full bg-emerald-500 transition-all duration-500 ease-out"
+                className="absolute top-0 left-0 h-full bg-indigo-500 transition-all duration-500 ease-out"
                 style={{ width: `${cat.percentage}%` }}
               />
             </div>

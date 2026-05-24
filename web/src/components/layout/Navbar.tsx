@@ -27,8 +27,8 @@ export const Navbar: React.FC = () => {
               to="/accounts"
               className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all border ${
                 isAccountsPage
-                  ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
-                  : 'bg-white/5 border-white/10 text-white/60 hover:border-emerald-500/30 hover:text-emerald-400'
+              ? 'bg-indigo-500/20 border-indigo-500/40 text-indigo-400'
+              : 'bg-white/5 border-white/10 text-white/60 hover:border-indigo-500/30 hover:text-indigo-400'
               }`}
               style={{ textDecoration: 'none' }}
             >

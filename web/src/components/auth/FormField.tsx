@@ -20,19 +20,19 @@ const FormField = ({ label, icon: Icon, error, className, showPasswordToggle, ty
   const isPassword = type === 'password';
   return (
     <div className="flex flex-col gap-1.5 w-full">
-      <label className="text-xs font-medium text-emerald-500/70 ml-1 uppercase tracking-wider">
+      <label className="text-xs font-medium text-white/50 ml-1 uppercase tracking-wider">
         {label}
       </label>
       <div className="relative group">
-        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-400 text-emerald-500/40">
+        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none transition-colors group-focus-within:text-indigo-400 text-white/30">
           <Icon size={18} />
         </div>
         <input
           {...props}
           type={isPassword && showPasswordToggle ? (showPassword ? 'text' : 'password') : type}
           className={cn(
-            "block w-full pl-10 pr-3 py-2.5 bg-[#0a0f0a]/50 border border-emerald-500/10 rounded-xl text-emerald-50 placeholder-emerald-500/20",
-            "focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500/40",
+            "block w-full pl-10 pr-3 py-2.5 bg-white/5 border border-white/10 rounded-xl text-foreground placeholder-white/20",
+            "focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500/40",
             "transition-all duration-200",
             error && "border-red-500/50 focus:ring-red-500/10 focus:border-red-500/60",
             className
@@ -43,7 +43,7 @@ const FormField = ({ label, icon: Icon, error, className, showPasswordToggle, ty
             type="button"
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             onClick={() => setShowPassword((v) => !v)}
-            className="absolute inset-y-0 right-0 pr-3 flex items-center bg-transparent border-none cursor-pointer text-emerald-500/40 hover:text-emerald-400"
+            className="absolute inset-y-0 right-0 pr-3 flex items-center bg-transparent border-none cursor-pointer text-white/30 hover:text-indigo-400"
             tabIndex={-1}
           >
             {showPassword ? (

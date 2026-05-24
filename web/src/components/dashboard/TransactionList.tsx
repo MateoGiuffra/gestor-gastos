@@ -63,8 +63,8 @@ export const TransactionList = ({ startDate, endDate, type }: Props) => {
       <div className="space-y-2">
         {transactions.map(tx => (
           <div key={tx.id} className="flex items-center gap-3 bg-white/5 rounded-xl px-4 py-3">
-            <div className="w-8 h-8 rounded-lg bg-expense/20 flex items-center justify-center shrink-0">
-              <ArrowDownLeft size={14} className="text-expense" />
+            <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+              <ArrowDownLeft size={14} className="text-foreground" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-white truncate">
@@ -80,8 +80,8 @@ export const TransactionList = ({ startDate, endDate, type }: Props) => {
               </div>
             </div>
             <div className="text-right shrink-0">
-              <p className="text-sm font-bold text-expense">
-                -${Math.abs(tx.amount).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              <p className="text-sm font-bold text-foreground">
+                ${tx.amount.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </p>
               <p className="text-[10px] text-gray-500">
                 {new Date(tx.date).toLocaleDateString('es-AR')}

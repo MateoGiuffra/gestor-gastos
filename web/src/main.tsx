@@ -16,13 +16,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           position="top-right" 
           richColors 
           closeButton
-          toastOptions={{
-            style: {
-              background: '#0a0f0a',
-              border: '1px solid rgba(16, 185, 129, 0.2)',
-              color: '#ecfdf5',
-            }
-          }}
         />
         <App />
       </AccountProvider>

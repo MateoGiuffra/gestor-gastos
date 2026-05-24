@@ -25,7 +25,7 @@ export const CreateCategoryModal: React.FC<CreateCategoryModalProps> = ({
   const [name, setName] = useState('');
   const [type, setType] = useState<CategoryType>(defaultType);
   const [icon, setIcon] = useState('HelpCircle');
-  const [color, setColor] = useState('#10b981'); // Emerald 500
+  const [color, setColor] = useState('#818cf8'); // Indigo 400
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const IconPreview = typeof icon === 'string' && icon.endsWith('.svg')
@@ -75,7 +75,7 @@ export const CreateCategoryModal: React.FC<CreateCategoryModalProps> = ({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Ej: Gimnasio, Inversiones..."
-            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-primary/50 transition-colors"
+            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-colors"
           />
         </div>
 
@@ -131,7 +131,7 @@ export const CreateCategoryModal: React.FC<CreateCategoryModalProps> = ({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-primary hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed text-black font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all mt-4"
+          className="w-full bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all mt-4"
         >
           {isSubmitting ? t('common.saving') : t('categories.create.submit')}
         </button>

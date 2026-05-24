@@ -75,7 +75,6 @@ const TransactionForm: React.FC<TransactionFormProps> = ({ type, onSuccess, onCa
         value={amount}
         onChange={setAmount}
         error={errors.amount}
-        type={type}
       />
 
       {/* Category Selection */}
@@ -128,8 +127,8 @@ const TransactionForm: React.FC<TransactionFormProps> = ({ type, onSuccess, onCa
           type="submit"
           disabled={submitting}
           className={`flex-1 py-4 px-6 rounded-2xl font-bold text-white shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed ${type === 'EXPENSE'
-              ? 'bg-red-500 hover:bg-red-600 shadow-red-500/20'
-              : 'bg-green-500 hover:bg-green-600 shadow-green-500/20'
+              ? 'bg-white/10 hover:bg-white/15'
+              : 'bg-secondary hover:bg-secondary-hover shadow-secondary/20'
             }`}
         >
           {submitting ? t('common.saving') : t('transactions.modal.save')}

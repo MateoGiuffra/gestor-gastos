@@ -69,7 +69,7 @@ const AccountsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#050805] px-4 py-8 max-w-lg mx-auto">
+    <div className="px-4 py-8 max-w-lg mx-auto">
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -78,7 +78,7 @@ const AccountsPage: React.FC = () => {
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl transition-all shadow-lg shadow-emerald-500/20"
+          className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-slate-900 text-sm font-semibold px-4 py-2.5 rounded-2xl transition-all shadow-lg shadow-primary/20"
         >
           <span className="text-base">+</span>
           {t('accounts.add_account')}
@@ -88,7 +88,7 @@ const AccountsPage: React.FC = () => {
       {/* Account List */}
       {loading ? (
         <div className="flex justify-center items-center py-20">
-          <div className="w-8 h-8 border-2 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
         </div>
       ) : (
         <div className="flex flex-col gap-3">
@@ -100,14 +100,14 @@ const AccountsPage: React.FC = () => {
                 onClick={() => handleSelect(account)}
                 className={`relative flex items-center gap-4 p-5 rounded-3xl border cursor-pointer transition-all ${
                   isActive
-                    ? 'bg-emerald-500/10 border-emerald-500/40 shadow-lg shadow-emerald-500/10'
-                    : 'bg-white/5 border-white/10 hover:bg-white/8 hover:border-white/20'
+                  ? 'bg-indigo-500/10 border-indigo-500/40 shadow-lg shadow-indigo-500/10'
+                  : 'bg-white/5 border-white/10 hover:bg-white/8 hover:border-white/20'
                 }`}
               >
                 {/* Icon */}
                 <div
                   className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0 ${
-                    isActive ? 'bg-emerald-500/20' : 'bg-white/8'
+                    isActive ? 'bg-indigo-500/20' : 'bg-white/8'
                   }`}
                 >
                   {ACCOUNT_TYPE_ICONS[account.type] || '💳'}
@@ -118,7 +118,7 @@ const AccountsPage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <span className="text-white font-semibold truncate">{account.name}</span>
                     {account.isMain && (
-                      <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-medium">
+                      <span className="text-[10px] bg-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded-full font-medium">
                         {t('accounts.main_badge')}
                       </span>
                     )}
@@ -128,7 +128,7 @@ const AccountsPage: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <p className={`text-lg font-bold mt-0.5 ${account.balance >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <p className={`text-lg font-bold mt-0.5 ${account.balance >= 0 ? 'text-foreground' : 'text-red-400'}`}>
                     $ {account.balance.toLocaleString('es-AR', { minimumFractionDigits: 2 })}
                   </p>
                 </div>
@@ -161,7 +161,7 @@ const AccountsPage: React.FC = () => {
       {/* Create Account Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-          <div className="bg-[#0d150d] border border-white/10 rounded-3xl w-full max-w-md p-6 shadow-2xl">
+          <div className="bg-[#12121a] border border-white/10 rounded-3xl w-full max-w-md p-6 shadow-2xl">
             <h2 className="text-xl font-bold text-white mb-6">{t('accounts.create_title')}</h2>
             <form onSubmit={handleCreate} className="flex flex-col gap-4">
               {/* Name */}
@@ -174,7 +174,7 @@ const AccountsPage: React.FC = () => {
                   placeholder={t('accounts.create_name_placeholder')}
                   maxLength={50}
                   required
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
                 />
               </div>
 
@@ -189,7 +189,7 @@ const AccountsPage: React.FC = () => {
                       onClick={() => setNewType(type)}
                       className={`flex flex-col items-center gap-1.5 py-3 rounded-2xl border text-sm font-medium transition-all ${
                         newType === type
-                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'
+                          ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-400'
                           : 'bg-white/5 border-white/10 text-white/50 hover:border-white/20'
                       }`}
                     >
@@ -210,7 +210,7 @@ const AccountsPage: React.FC = () => {
                   placeholder="0"
                   min="0"
                   step="0.01"
-                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
                 />
               </div>
 
@@ -226,7 +226,7 @@ const AccountsPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={creating || !newName.trim()}
-                  className="flex-1 py-3.5 rounded-2xl bg-emerald-500 text-white font-bold hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-emerald-500/20"
+                  className="flex-1 py-3.5 rounded-2xl bg-primary text-slate-900 font-bold hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-primary/20"
                 >
                   {creating ? t('common.saving') : t('accounts.create_submit')}
                 </button>

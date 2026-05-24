@@ -52,7 +52,7 @@ const Dashboard: React.FC = () => {
       </div>
 
       {/* Period Navigation */}
-      <div className="bg-[#0d150d] rounded-2xl p-4 border border-white/5 shadow-inner">
+      <div className="bg-white/5 rounded-2xl p-4 border border-white/5">
         <PeriodSelector activePeriod={activePeriod} onChange={handlePeriodChange} />
         
         <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-between">
@@ -68,7 +68,7 @@ const Dashboard: React.FC = () => {
           {activePeriod === 'CUSTOM' && (
             <button 
               onClick={() => setIsModalOpen(true)}
-              className="flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors bg-emerald-400/5 px-3 py-1.5 rounded-lg border border-emerald-400/10"
+              className="flex items-center gap-2 text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-colors bg-indigo-400/5 px-3 py-1.5 rounded-lg border border-indigo-400/10"
             >
               <Filter size={14} />
               {t('dashboard.custom_range.edit')}
@@ -81,7 +81,7 @@ const Dashboard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Visualization Card */}
         <div className="card flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
           
           {isLoading ? (
              <div className="animate-pulse flex flex-col items-center">
@@ -99,7 +99,7 @@ const Dashboard: React.FC = () => {
                 <RefreshCw size={24} className="text-red-500/50" />
               </div>
               <p className="text-gray-500 font-medium">{t('common.error_loading')}</p>
-              <button onClick={() => refresh()} className="text-emerald-400 text-sm hover:underline">
+              <button onClick={() => refresh()} className="text-indigo-400 text-sm hover:underline">
                 {t('common.retry')}
               </button>
             </div>
@@ -111,7 +111,7 @@ const Dashboard: React.FC = () => {
           <h3 className="font-bold text-lg mb-6 flex items-center justify-between">
             {t('dashboard.categories')}
             {!isLoading && data && (
-              <span className="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-md border border-emerald-400/20">
+              <span className="text-xs font-bold text-indigo-400 bg-indigo-400/10 px-2 py-1 rounded-md border border-indigo-400/20">
                 {data.categories.length}
               </span>
             )}

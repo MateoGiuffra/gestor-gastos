@@ -21,7 +21,7 @@ const Categories: React.FC = () => {
             className={clsx(
               "px-6 py-2 rounded-lg text-sm font-bold transition-all duration-300",
               activeTab === 'expense' 
-                ? "bg-primary text-black shadow-lg shadow-primary/20" 
+                ? "bg-primary text-slate-900 shadow-lg shadow-primary/20" 
                 : "text-white/40 hover:text-white/70"
             )}
           >
@@ -32,7 +32,7 @@ const Categories: React.FC = () => {
             className={clsx(
               "px-6 py-2 rounded-lg text-sm font-bold transition-all duration-300",
               activeTab === 'income' 
-                ? "bg-primary text-black shadow-lg shadow-primary/20" 
+                ? "bg-primary text-slate-900 shadow-lg shadow-primary/20" 
                 : "text-white/40 hover:text-white/70"
             )}
           >
@@ -44,7 +44,7 @@ const Categories: React.FC = () => {
           onClick={() => setIsModalOpen(true)}
           className="flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white px-4 py-2 rounded-xl border border-white/10 transition-all group w-fit"
         >
-          <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-all">
+          <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-slate-900 transition-all">
             <Plus size={16} />
           </div>
           <span className="text-sm font-medium">{t('categories.create.title')}</span>

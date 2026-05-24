@@ -9,7 +9,7 @@ const ImportPage = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
           <UploadIcon className="text-primary" size={20} />
         </div>
         <div>

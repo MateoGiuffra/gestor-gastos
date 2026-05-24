@@ -16,13 +16,13 @@ export const LanguageSelector: React.FC = () => {
       onClick={toggleLanguage}
       className={clsx(
         "flex items-center gap-2 px-3 py-1.5 rounded-full transition-all duration-300",
-        "bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emerald-500/50",
-        "text-sm font-medium text-emerald-100/70 hover:text-emerald-400",
+        "bg-white/5 hover:bg-white/10 border border-white/10 hover:border-indigo-500/50",
+        "text-sm font-medium text-white/70 hover:text-indigo-400",
         "backdrop-blur-sm"
       )}
       title={i18n.language === 'es' ? 'Switch to English' : 'Cambiar a Español'}
     >
-      <Languages size={16} className="text-emerald-500/80" />
+      <Languages size={16} className="text-indigo-400/80" />
       <span className="uppercase">{i18n.language}</span>
     </button>
   );

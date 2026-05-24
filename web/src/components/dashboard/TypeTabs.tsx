@@ -11,13 +11,13 @@ const TypeTabs: React.FC<TypeTabsProps> = ({ activeType, onChange }) => {
   const { t } = useTranslation();
 
   return (
-    <div className="flex w-full bg-[#0d150d] p-1 rounded-xl">
+    <div className="flex w-full bg-white/5 p-1 rounded-xl">
       <button
         onClick={() => onChange('EXPENSE')}
         className={clsx(
           "flex-1 py-2 text-sm font-bold rounded-lg transition-all duration-200",
           activeType === 'EXPENSE'
-            ? "bg-[#1a2b1a] text-expense shadow-lg"
+            ? "bg-white/10 text-foreground shadow-sm"
             : "text-gray-500 hover:text-gray-300"
         )}
       >
@@ -28,7 +28,7 @@ const TypeTabs: React.FC<TypeTabsProps> = ({ activeType, onChange }) => {
         className={clsx(
           "flex-1 py-2 text-sm font-bold rounded-lg transition-all duration-200",
           activeType === 'INCOME'
-            ? "bg-[#1a2b1a] text-income shadow-lg"
+            ? "bg-white/10 text-foreground shadow-sm"
             : "text-gray-500 hover:text-gray-300"
         )}
       >

@@ -7,14 +7,14 @@
 
 :root {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    --background: 5, 16, 5;
-    --foreground: 255, 255, 255;
-    --primary: 16, 185, 129; /* Emerald 500 */
-    --accent: 255, 215, 0; /* Gold/Yellow */
+    --background: 8, 8, 15;
+    --foreground: 241, 245, 249;
+    --primary: 129, 140, 248;
+    --accent: 45, 212, 191;
   }
 
   body {
-    @apply bg-background text-foreground selection:bg-emerald-500/30 selection:text-emerald-200;
+    @apply bg-background text-foreground selection:bg-indigo-500/30 selection:text-indigo-200;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -22,7 +22,7 @@
 
 @layer utilities {
   .text-shadow-glow {
-    text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+    text-shadow: 0 0 20px rgba(129, 140, 248, 0.4);
   }
 
   .animate-shake {
@@ -62,12 +62,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.1);
+  background: rgba(129, 140, 248, 0.15);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.2);
+  background: rgba(129, 140, 248, 0.25);
 }
 
 /* Sonner Custom Styling */
@@ -80,13 +80,13 @@
 }
 
 [data-sonner-toast] [data-title] {
-  @apply font-bold text-emerald-50 tracking-tight !important;
+  @apply font-bold text-indigo-50 tracking-tight !important;
   font-size: 0.9375rem !important;
   line-height: 1.4 !important;
 }
 
 [data-sonner-toast] [data-description] {
-  @apply font-medium text-emerald-500/70 !important;
+  @apply font-medium text-indigo-400/70 !important;
   font-size: 0.8125rem !important;
   line-height: 1.5 !important;
   margin-top: 4px !important;
@@ -97,5 +97,5 @@
 }
 
 [data-sonner-toast][data-type="success"] {
-  @apply border-emerald-500/20 bg-emerald-500/5 !important;
+  @apply border-indigo-500/20 bg-indigo-500/5 !important;
 }

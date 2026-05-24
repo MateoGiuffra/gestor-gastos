@@ -23,8 +23,8 @@ const PeriodSelector: React.FC<PeriodSelectorProps> = ({ activePeriod, onChange 
           className={clsx(
             "px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all",
             activePeriod === p
-              ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-              : "bg-[#0d150d] text-gray-500 border border-transparent hover:text-gray-300"
+              ? "bg-indigo-500/20 text-indigo-400 border border-indigo-500/30"
+              : "bg-white/5 text-gray-500 border border-transparent hover:text-gray-300"
           )}
         >
           {t(`dashboard.periods.${p.toLowerCase()}`)}

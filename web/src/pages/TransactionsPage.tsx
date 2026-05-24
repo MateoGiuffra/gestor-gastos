@@ -138,7 +138,7 @@ const TransactionsPage = () => {
             onClick={() => setShowFilters(!showFilters)}
             className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-sm font-medium transition-all ${
               showFilters || hasActiveFilters
-                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'
+                ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-400'
                 : 'bg-white/5 border-white/10 text-white/60 hover:border-white/20'
             }`}
           >
@@ -158,7 +158,7 @@ const TransactionsPage = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por descripción o tag..."
-            className="w-full bg-white/5 border border-white/10 rounded-2xl pl-11 pr-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+            className="w-full bg-white/5 border border-white/10 rounded-2xl pl-11 pr-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
           />
           {search && (
             <button
@@ -179,10 +179,10 @@ const TransactionsPage = () => {
               className={`flex-1 py-2.5 rounded-xl text-sm font-bold border transition-all ${
                 typeFilter === val
                   ? val === 'EXPENSE'
-                    ? 'bg-expense/15 border-expense/40 text-expense'
+                    ? 'bg-white/10 border-white/20 text-foreground'
                     : val === 'INCOME'
-                      ? 'bg-income/15 border-income/40 text-income'
-                      : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'
+                      ? 'bg-secondary/15 border-secondary/40 text-secondary'
+                      : 'bg-indigo-500/15 border-indigo-500/40 text-indigo-400'
                   : 'bg-white/5 border-white/10 text-white/40 hover:border-white/20 hover:text-white/60'
               }`}
             >
@@ -207,7 +207,7 @@ const TransactionsPage = () => {
                   }}
                   className={`flex-1 py-2 rounded-xl text-xs font-semibold border transition-all ${
                     sortField === 'date'
-                      ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'
+                      ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-400'
                       : 'bg-white/5 border-white/10 text-white/40 hover:border-white/20'
                   }`}
                 >
@@ -220,7 +220,7 @@ const TransactionsPage = () => {
                   }}
                   className={`flex-1 py-2 rounded-xl text-xs font-semibold border transition-all ${
                     sortField === 'amount'
-                      ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'
+                      ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-400'
                       : 'bg-white/5 border-white/10 text-white/40 hover:border-white/20'
                   }`}
                 >
@@ -288,8 +288,8 @@ const TransactionsPage = () => {
       {data && data.totalAmount !== 0 && (
         <div className="bg-white/5 border border-white/10 rounded-2xl px-5 py-3 mb-4 flex items-center justify-between">
           <span className="text-sm text-white/60 font-medium">Total de movimientos filtrados</span>
-          <span className={`text-lg font-bold ${data.totalAmount >= 0 ? 'text-income' : 'text-expense'}`}>
-            {data.totalAmount >= 0 ? '+' : '-'}{formatAmount(data.totalAmount)}
+          <span className="text-lg font-bold text-foreground">
+            {formatAmount(data.totalAmount)}
           </span>
         </div>
       )}
@@ -314,20 +314,20 @@ const TransactionsPage = () => {
                 >
                   {/* Category icon — hero */}
                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 text-xl ${
-                    isExpense ? 'bg-expense/15' : 'bg-income/15'
+                    isExpense ? 'bg-white/5' : 'bg-secondary/15'
                   }`}>
                     <CategoryIconDisplay
                       icon={category?.icon}
                       name={category?.name || ''}
                       size={24}
-                      className={isExpense ? 'text-expense' : 'text-income'}
+                      className={isExpense ? 'text-foreground' : 'text-secondary'}
                     />
                   </div>
 
                   {/* Center: amount + description */}
                   <div className="flex-1 min-w-0">
-                    <p className={`text-base font-bold ${isExpense ? 'text-expense' : 'text-income'}`}>
-                      {isExpense ? '-' : '+'}{formatAmount(tx.amount)}
+                    <p className={`text-base font-bold ${isExpense ? 'text-foreground' : 'text-secondary'}`}>
+                      {formatAmount(tx.amount)}
                     </p>
                     <p className="text-xs text-white/40 truncate mt-0.5">
                       {tx.description || 'Sin descripción'}
@@ -398,7 +398,7 @@ const TransactionsPage = () => {
                       onClick={() => setPage(p)}
                       className={`min-w-[36px] h-9 rounded-xl text-sm font-semibold transition-all ${
                         p === page
-                          ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                          ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/40'
                           : 'bg-white/5 border border-white/10 text-white/60 hover:text-white hover:bg-white/10'
                       }`}
                     >
@@ -431,7 +431,7 @@ const TransactionsPage = () => {
           {hasActiveFilters && (
             <button
               onClick={clearFilters}
-              className="mt-3 text-xs text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="mt-3 text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
             >
               Limpiar filtros
             </button>
