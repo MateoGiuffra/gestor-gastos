@@ -6,7 +6,6 @@ import { authMiddleware } from "../middleware/authMiddleware";
 
 const router: Router = Router();
 
-// Dependency Injection
 const transactionRepository = new PrismaTransactionRepository();
 const dashboardService = new DashboardService(transactionRepository);
 const dashboardController = new DashboardController(dashboardService);

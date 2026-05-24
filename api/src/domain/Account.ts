@@ -19,7 +19,23 @@ export class Account {
     public readonly updatedAt: Date
   ) {}
 
-  public isDefault(): boolean {
-    return this.isMain;
+  public deposit(amount: Decimal): Account {
+    return new Account(
+      this.id, this.userId, this.name, this.type, this.isMain,
+      this.balance.plus(amount),
+      this.currency, this.createdAt, new Date()
+    );
+  }
+
+  public withdraw(amount: Decimal): Account {
+    return new Account(
+      this.id, this.userId, this.name, this.type, this.isMain,
+      this.balance.minus(amount),
+      this.currency, this.createdAt, new Date()
+    );
+  }
+
+  public isOwner(userId: string): boolean {
+    return this.userId === userId;
   }
 }

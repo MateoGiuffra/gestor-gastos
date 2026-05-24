@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import { Account, AccountType } from '../../domain/Account';
-import { AccountRepository } from '../../domain/AccountRepository';
+import { AccountRepository, AccountData, CreateAccountData } from '../../domain/AccountRepository';
 import { Decimal } from 'decimal.js';
 
 export class PrismaAccountRepository implements AccountRepository {
@@ -20,6 +20,13 @@ export class PrismaAccountRepository implements AccountRepository {
     );
   }
 
+  private mapToData(record: any): AccountData {
+    return {
+      ...record,
+      balance: Number(record.balance),
+    };
+  }
+
   async findById(id: string): Promise<Account | null> {
     const record = await this.prisma.financialAccount.findUnique({
       where: { id },
@@ -36,6 +43,17 @@ export class PrismaAccountRepository implements AccountRepository {
       ]
     });
     return records.map(this.mapToDomain);
+  }
+
+  async findByUser(userId: string): Promise<AccountData[]> {
+    const records = await this.prisma.financialAccount.findMany({
+      where: { userId },
+      orderBy: [
+        { isMain: 'desc' },
+        { createdAt: 'asc' },
+      ],
+    });
+    return records.map(this.mapToData);
   }
 
   async findMainAccountByUserId(userId: string): Promise<Account | null> {
@@ -58,6 +76,21 @@ export class PrismaAccountRepository implements AccountRepository {
       },
     });
     return this.mapToDomain(record);
+  }
+
+  async createRaw(data: CreateAccountData): Promise<AccountData> {
+    const record = await this.prisma.financialAccount.create({
+      data: {
+        id: data.id,
+        userId: data.userId,
+        name: data.name,
+        type: data.type,
+        isMain: data.isMain,
+        balance: data.balance,
+        currency: data.currency,
+      },
+    });
+    return this.mapToData(record);
   }
 
   async delete(id: string): Promise<void> {

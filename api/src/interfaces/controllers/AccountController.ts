@@ -1,53 +1,31 @@
-import { Request, Response, NextFunction } from "express";
+import { Request, Response } from "express";
 import { AccountService } from "../../services/AccountService";
-import { HTTP_STATUS } from "../../constants/errorCodes";
-import { RESPONSE_STATUS } from "../../constants/auth";
+import { asyncHandler } from "../../lib/asyncHandler";
 
 export class AccountController {
   constructor(private readonly accountService: AccountService) {}
 
-  public getAccounts = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const user = (req as any).user;
-      const accounts = await this.accountService.getAccounts(user.id);
-      return res.status(HTTP_STATUS.OK).json({
-        status: RESPONSE_STATUS.SUCCESS,
-        data: accounts,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
+  public getAccounts = asyncHandler(async (req: Request, res: Response) => {
+    const user = (req as any).user;
+    const accounts = await this.accountService.getAccounts(user.id);
+    return res.json(accounts);
+  });
 
-  public createAccount = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const user = (req as any).user;
-      const { name, type, initialBalance } = req.body;
-      const account = await this.accountService.createAccount(user.id, {
-        name,
-        type,
-        initialBalance: initialBalance ? Number(initialBalance) : undefined,
-      });
-      return res.status(HTTP_STATUS.CREATED).json({
-        status: RESPONSE_STATUS.SUCCESS,
-        data: account,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
+  public createAccount = asyncHandler(async (req: Request, res: Response) => {
+    const user = (req as any).user;
+    const { name, type, initialBalance } = req.body;
+    const account = await this.accountService.createAccount(user.id, {
+      name,
+      type,
+      initialBalance: initialBalance ? Number(initialBalance) : undefined,
+    });
+    return res.status(201).json(account);
+  });
 
-  public deleteAccount = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const user = (req as any).user;
-      const { id } = req.params;
-      await this.accountService.deleteAccount(user.id, id);
-      return res.status(HTTP_STATUS.OK).json({
-        status: RESPONSE_STATUS.SUCCESS,
-        message: "Cuenta eliminada correctamente",
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
+  public deleteAccount = asyncHandler(async (req: Request, res: Response) => {
+    const user = (req as any).user;
+    const { id } = req.params;
+    await this.accountService.deleteAccount(user.id, id);
+    return res.json({ message: "Cuenta eliminada correctamente" });
+  });
 }

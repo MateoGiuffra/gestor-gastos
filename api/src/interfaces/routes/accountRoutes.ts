@@ -1,13 +1,14 @@
 import { Router } from "express";
+import { PrismaClient } from "@prisma/client";
 import { AccountController } from "../controllers/AccountController";
 import { AccountService } from "../../services/AccountService";
-import { PrismaFinancialAccountRepository } from "../../infra/repositories/PrismaFinancialAccountRepository";
+import { PrismaAccountRepository } from "../../infra/repositories/PrismaAccountRepository";
 import { authMiddleware } from "../middleware/authMiddleware";
 
 const router: Router = Router();
 
-// Dependency Injection
-const accountRepository = new PrismaFinancialAccountRepository();
+const prisma = new PrismaClient();
+const accountRepository = new PrismaAccountRepository(prisma);
 const accountService = new AccountService(accountRepository);
 const accountController = new AccountController(accountService);
 

@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 import { UserRepository } from "../domain/UserRepository";
 import { User } from "../domain/User";
 import {
@@ -9,29 +10,30 @@ import {
 } from "../domain/exceptions/DomainExceptions";
 import { AccountService } from "./AccountService";
 
+const JWT_EXPIRATION = "24h";
+
+export interface AuthResult {
+  user: User;
+  token: string;
+}
+
 export class AuthService {
   constructor(
     private readonly userRepository: UserRepository,
     private readonly accountService: AccountService
   ) {}
 
-  /**
-   * Registers a new user.
-   * @throws EmailAlreadyExistsException or UsernameAlreadyTakenException
-   */
   async register(data: {
     email: string;
     username: string;
     password: string;
-  }): Promise<User> {
+  }): Promise<AuthResult> {
     const existingEmail = await this.userRepository.findByEmail(data.email);
     if (existingEmail) {
       throw new EmailAlreadyExistsException(data.email);
     }
 
-    const existingUsername = await this.userRepository.findByUsername(
-      data.username
-    );
+    const existingUsername = await this.userRepository.findByUsername(data.username);
     if (existingUsername) {
       throw new UsernameAlreadyTakenException(data.username);
     }
@@ -46,18 +48,14 @@ export class AuthService {
       lockedUntil: null,
     });
 
-    // Automatically create a default "Principal" account for the new user
     await this.accountService.createDefaultAccount(user.id);
 
-    return user;
+    const token = this.generateToken(user);
+
+    return { user, token };
   }
 
-  /**
-   * Authenticates a user.
-   * Implements account lockout after 5 failed attempts.
-   * @throws InvalidCredentialsException or AccountLockedException
-   */
-  async login(data: { email: string; password: string }): Promise<User> {
+  async login(data: { email: string; password: string }): Promise<AuthResult> {
     const user = await this.userRepository.findByEmail(data.email);
     if (!user) {
       throw new InvalidCredentialsException();
@@ -67,49 +65,27 @@ export class AuthService {
       throw new AccountLockedException();
     }
 
-    const isPasswordValid = await bcrypt.compare(
-      data.password,
-      user.passwordHash
-    );
+    const isPasswordValid = await bcrypt.compare(data.password, user.passwordHash);
 
     if (!isPasswordValid) {
-      const failedAttempts = user.failedAttempts + 1;
-      let lockedUntil = user.lockedUntil;
-
-      if (failedAttempts >= 5) {
-        lockedUntil = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes lockout
-      }
-
-      // Update failed attempts in DB
-      const updatedUser = new User({
-        id: user.id,
-        email: user.email,
-        username: user.username,
-        passwordHash: user.passwordHash,
-        failedAttempts,
-        lockedUntil,
-        createdAt: user.createdAt,
-        updatedAt: new Date(),
-      });
-
+      const updatedUser = user.recordFailedAttempt();
       await this.userRepository.update(updatedUser);
       throw new InvalidCredentialsException();
     }
 
-    // On successful login, reset failed attempts
-    const authenticatedUser = new User({
-      id: user.id,
-      email: user.email,
-      username: user.username,
-      passwordHash: user.passwordHash,
-      failedAttempts: 0,
-      lockedUntil: null,
-      createdAt: user.createdAt,
-      updatedAt: new Date(),
-    });
-
+    const authenticatedUser = user.recordSuccessfulLogin();
     await this.userRepository.update(authenticatedUser);
 
-    return authenticatedUser;
+    const token = this.generateToken(authenticatedUser);
+
+    return { user: authenticatedUser, token };
+  }
+
+  private generateToken(user: User): string {
+    return jwt.sign(
+      { userId: user.id, email: user.email },
+      process.env.JWT_SECRET!,
+      { expiresIn: JWT_EXPIRATION }
+    );
   }
 }

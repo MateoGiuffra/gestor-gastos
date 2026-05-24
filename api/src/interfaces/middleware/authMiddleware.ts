@@ -1,23 +1,19 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { PrismaUserRepository } from "../../infra/repositories/PrismaUserRepository";
+import { UnauthorizedException } from "../../domain/exceptions/HttpExceptions";
 
-/**
- * Middleware to protect routes.
- * Verifies the JWT from the auth_token cookie.
- */
+const userRepository = new PrismaUserRepository();
+
 export const authMiddleware = async (
   req: Request,
-  res: Response,
+  _res: Response,
   next: NextFunction
 ) => {
   const token = req.cookies.auth_token;
 
   if (!token) {
-    return res.status(401).json({
-      status: "error",
-      message: "No authentication token provided",
-    });
+    return next(new UnauthorizedException("No authentication token provided"));
   }
 
   try {
@@ -26,23 +22,15 @@ export const authMiddleware = async (
       email: string;
     };
 
-    const userRepository = new PrismaUserRepository();
     const user = await userRepository.findById(decoded.userId);
 
     if (!user) {
-      return res.status(401).json({
-        status: "error",
-        message: "User not found or session invalid",
-      });
+      return next(new UnauthorizedException("User not found or session invalid"));
     }
 
-    // Attach user to request object
     (req as any).user = user;
     next();
   } catch (error) {
-    return res.status(401).json({
-      status: "error",
-      message: "Invalid or expired authentication token",
-    });
+    return next(new UnauthorizedException("Invalid or expired authentication token"));
   }
 };

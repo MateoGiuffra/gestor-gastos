@@ -1,46 +1,31 @@
 import { Request, Response, NextFunction } from "express";
 import { AppException } from "../../domain/exceptions/AppException";
-import { RESPONSE_STATUS } from "../../constants/auth";
-import { ERROR_CODES, HTTP_STATUS } from "../../constants/errorCodes";
+import { logger } from "../../lib/logger";
 
-const NODE_ENV = {
-  PRODUCTION: "production",
-  DEVELOPMENT: "development",
-} as const;
-
-/**
- * Global error handling middleware.
- * Captures all exceptions and returns a structured JSON response.
- */
 export const errorMiddleware = (
   err: any,
   req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ) => {
   if (err instanceof AppException) {
     return res.status(err.statusCode).json(err.toJSON());
   }
 
-  const isProduction = process.env.NODE_ENV === NODE_ENV.PRODUCTION;
-
-  // Handle unexpected errors (Standard Error or others)
-  console.error("[ERROR]", {
+  logger.error({
     message: err.message,
-    stack: !isProduction ? err.stack : undefined,
+    stack: process.env.NODE_ENV !== "production" ? err.stack : undefined,
     path: req.path,
     method: req.method,
-    timestamp: new Date().toISOString(),
-  });
+  }, "Unhandled error");
 
-  const statusCode = err.statusCode || HTTP_STATUS.INTERNAL_SERVER_ERROR;
-  const message = err.message || "An unexpected error occurred";
+  const isProduction = process.env.NODE_ENV === "production";
+  const statusCode = err.statusCode || 500;
 
   return res.status(statusCode).json({
-    status: RESPONSE_STATUS.ERROR,
-    errorCode: ERROR_CODES.INTERNAL_SERVER_ERROR,
-    message: isProduction ? "Internal Server Error" : message,
+    status: "error",
+    errorCode: "INTERNAL_SERVER_ERROR",
+    message: isProduction ? "Internal Server Error" : err.message || "An unexpected error occurred",
     timestamp: new Date().toISOString(),
-    path: req.path,
   });
 };

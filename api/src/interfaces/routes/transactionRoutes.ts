@@ -8,7 +8,6 @@ import { CreateTransactionSchema } from "../../domain/TransactionValidation";
 
 const router: Router = Router();
 
-// Dependency Injection
 const transactionRepository = new PrismaTransactionRepository();
 const transactionService = new TransactionService(transactionRepository);
 const transactionController = new TransactionController(transactionService);

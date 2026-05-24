@@ -25,11 +25,6 @@ const transactionService = new TransactionService(transactionRepository);
 const subeService = new SubeService(transactionService, transactionRepository);
 const subeController = new SubeController(subeService);
 
-router.post(
-  '/upload',
-  authMiddleware,
-  upload.single('file'),
-  subeController.uploadPdf,
-);
+router.post('/upload', authMiddleware, upload.single('file'), subeController.uploadPdf);
 
 export default router;

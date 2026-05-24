@@ -2,13 +2,15 @@ import { CreateTransactionInput } from "../domain/TransactionValidation";
 import { TransactionRepository, TransactionData, TransactionWithTags } from "../domain/TransactionRepository";
 
 export class TransactionService {
-  constructor(private readonly transactionRepository: TransactionRepository) {}
+  constructor(
+    private readonly transactionRepository: TransactionRepository,
+  ) {}
 
   async createTransaction(userId: string, data: CreateTransactionInput): Promise<TransactionData> {
     return this.transactionRepository.create({
       ...data,
       userId,
-      date: new Date(data.date)
+      date: new Date(data.date),
     });
   }
 

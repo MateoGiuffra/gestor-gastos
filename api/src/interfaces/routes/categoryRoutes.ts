@@ -8,7 +8,6 @@ import { CreateCategorySchema } from "../../domain/CategoryValidation";
 
 const router: Router = Router();
 
-// Dependency Injection
 const categoryRepository = new PrismaCategoryRepository();
 const categoryService = new CategoryService(categoryRepository);
 const categoryController = new CategoryController(categoryService);
