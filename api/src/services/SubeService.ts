@@ -59,7 +59,7 @@ export class SubeService {
           sube_card: pdfData.cardLast4,
           sube_type: 'paired_roca',
         },
-        tags: [pdfData.cardLast4],
+        tags: SubeParser.getTagsFromLine(pair.ingreso, pdfData.cardLast4),
       });
       created.push({
         id: tx.id,
@@ -88,7 +88,7 @@ export class SubeService {
           sube_card: pdfData.cardLast4,
           sube_type: 'uso',
         },
-        tags: [pdfData.cardLast4],
+        tags: SubeParser.getTagsFromLine(line, pdfData.cardLast4),
       });
       created.push({
         id: tx.id,
@@ -113,7 +113,7 @@ export class SubeService {
           sube_card: pdfData.cardLast4,
           sube_type: 'carga',
         },
-        tags: [pdfData.cardLast4, 'CARGA'],
+        tags: [...SubeParser.getTagsFromLine(carga, pdfData.cardLast4), 'CARGA'],
       });
       created.push({
         id: tx.id,
@@ -129,5 +129,13 @@ export class SubeService {
       warnings,
       transactions: created,
     };
+  }
+
+  async deleteByPdfHash(userId: string, pdfHash: string): Promise<number> {
+    const count = await this.transactionRepo.deleteByMetadata(userId, 'sube_pdf_hash', pdfHash);
+    if (count > 0) {
+      console.log(`   Eliminadas ${count} transacciones SUBE con hash ${pdfHash.slice(0, 8)}...`);
+    }
+    return count;
   }
 }

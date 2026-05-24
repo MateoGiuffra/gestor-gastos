@@ -30,6 +30,27 @@ export class TransactionController {
     return res.json(transactions);
   });
 
+  public searchTransactions = asyncHandler(async (req: Request, res: Response) => {
+    const user = (req as any).user;
+    const { startDate, endDate, type, categoryId, tag, search, page = '1', limit = '20', sortField, sortOrder } = req.query;
+
+    const result = await this.transactionService.getTransactionsPaginated({
+      userId: user.id,
+      startDate: startDate ? new Date(startDate as string) : undefined,
+      endDate: endDate ? new Date(endDate as string) : undefined,
+      type: type as 'EXPENSE' | 'INCOME' | undefined,
+      categoryId: categoryId as string | undefined,
+      tag: tag as string | undefined,
+      search: search as string | undefined,
+      page: Math.max(1, parseInt(page as string, 10) || 1),
+      limit: Math.min(100, Math.max(1, parseInt(limit as string, 10) || 20)),
+      sortField: sortField as 'date' | 'amount' | undefined,
+      sortOrder: sortOrder as 'asc' | 'desc' | undefined,
+    });
+
+    return res.json(result);
+  });
+
   public getLatestDate = asyncHandler(async (req: Request, res: Response) => {
     const user = (req as any).user;
     const latestDate = await this.transactionService.getLatestDate(user.id);

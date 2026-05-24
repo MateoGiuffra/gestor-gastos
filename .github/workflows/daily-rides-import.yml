@@ -1,0 +1,16 @@
+name: Importación diaria de viajes
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+jobs:
+  import-rides:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar endpoint de importación
+        run: |
+          curl -sS -X POST "${{ vars.API_BASE_URL }}/rides" \
+            -H "X-Cron-Secret: ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json"

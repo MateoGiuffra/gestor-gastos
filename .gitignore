@@ -31,3 +31,6 @@ Thumbs.db
 
 # Prisma
 /apps/api/prisma/migrations/
+
+# Skill registry cache
+.atl/

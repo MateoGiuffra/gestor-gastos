@@ -40,6 +40,7 @@ services:
       IMAP_PORT: ${IMAP_PORT:-993}
       IMAP_USER: ${IMAP_USER}
       IMAP_PASSWORD: ${IMAP_PASSWORD}
+      CRON_SECRET: ${CRON_SECRET}
     ports:
       - "${API_PORT:-3001}:3001"
     volumes:
@@ -58,7 +59,7 @@ services:
       TZ: America/Argentina/Buenos_Aires
       VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
       VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
-      API_PROXY_TARGET: http://api:3001
+      API_PROXY_TARGET: ${API_PROXY_TARGET:-http://api:3001}
     ports:
       - "${WEB_PORT:-3000}:3000"
     volumes:

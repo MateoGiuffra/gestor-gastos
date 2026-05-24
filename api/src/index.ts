@@ -14,6 +14,7 @@ import transactionRoutes from './interfaces/routes/transactionRoutes';
 import accountRoutes from './interfaces/routes/accountRoutes';
 import subeRoutes from './interfaces/routes/subeRoutes';
 import rideRoutes from './interfaces/routes/rideRoutes';
+import tagRoutes from './interfaces/routes/tagRoutes';
 
 dotenv.config();
 
@@ -40,6 +41,7 @@ app.use('/transactions', transactionRoutes);
 app.use('/accounts', accountRoutes);
 app.use('/sube', subeRoutes);
 app.use('/rides', rideRoutes);
+app.use('/tags', tagRoutes);
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

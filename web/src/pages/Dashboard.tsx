@@ -5,7 +5,6 @@ import TypeTabs from '../components/dashboard/TypeTabs';
 import PeriodSelector from '../components/dashboard/PeriodSelector';
 import DonutChart from '../components/dashboard/DonutChart';
 import CategoryList from '../components/dashboard/CategoryList';
-import { TransactionList } from '../components/dashboard/TransactionList';
 import CustomPeriodModal from '../components/dashboard/CustomPeriodModal';
 import { RefreshCw, Filter } from 'lucide-react';
 
@@ -140,15 +139,6 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Transaction List */}
-      {data && (
-        <TransactionList
-          startDate={data.period.startDate}
-          endDate={data.period.endDate}
-          type={activeType}
-        />
-      )}
 
       {/* Modals */}
       <CustomPeriodModal 

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Upload as UploadIcon } from 'lucide-react';
 import { SubeImportCard } from '../components/import/SubeImportCard';
+import { RidesImportCard } from '../components/import/RidesImportCard';
 
 const ImportPage = () => {
   const { t } = useTranslation();
@@ -19,6 +20,7 @@ const ImportPage = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <SubeImportCard />
+        <RidesImportCard />
       </div>
     </div>
   );

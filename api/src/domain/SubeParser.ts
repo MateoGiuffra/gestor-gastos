@@ -47,7 +47,7 @@ export class SubeParser {
     const t = SubeParser.normalize(rawTipo);
     const m = SubeParser.normalize(medio);
 
-    if (t.includes('carga virtual')) return 'CARGA_VIRTUAL';
+    if (t.startsWith('carga')) return 'CARGA_VIRTUAL';
     if (t.includes('ingreso sin salida')) return 'INGRESO_SIN_SALIDA';
 
     if (m.includes('ffcc roca')) {
@@ -131,6 +131,21 @@ export class SubeParser {
     return { cardNumber, cardLast4, lines: parsed };
   }
 
+  static getTagsFromLine(line: SubeParsedLine, cardLast4: string): string[] {
+    const tags = [cardLast4];
+    const medio = SubeParser.normalize(line.medio);
+
+    if (medio.includes('ffcc roca')) {
+      tags.push('Tren', 'Roca');
+    } else if (medio.includes('linea ')) {
+      tags.push('Colectivo');
+      const rest = line.medio.replace(/LINEA\s+/i, '').replace(/\s+RAMAL\s+/i, '');
+      if (rest) tags.push(rest);
+    }
+
+    return tags;
+  }
+
   static pairRocaEntries(lines: SubeParsedLine[]): RocaPairingResult {
     const paired: PairedRocaEntry[] = [];
     const standalone: SubeParsedLine[] = [];
@@ -157,6 +172,7 @@ export class SubeParser {
       t === 'DEVOLUCION_SALIDA' || t === 'DEVOLUCION_RED_SUBE';
 
     const rocaLines = standalone.filter(l => l.medio === 'FFCC ROCA');
+    const nonRocaLines = standalone.filter(l => l.medio !== 'FFCC ROCA');
     standalone.length = 0;
 
     const dayGroups = new Map<string, { red: SubeParsedLine[]; regular: SubeParsedLine[] }>();
@@ -197,6 +213,8 @@ export class SubeParser {
         }
       }
     }
+
+    standalone.push(...nonRocaLines);
 
     return { paired, standalone, cargaVirtual, skipped };
   }

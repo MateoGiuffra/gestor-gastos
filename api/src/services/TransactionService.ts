@@ -1,5 +1,5 @@
 import { CreateTransactionInput } from "../domain/TransactionValidation";
-import { TransactionRepository, TransactionData, TransactionWithTags } from "../domain/TransactionRepository";
+import { PaginatedTransactions, TransactionData, TransactionFilters, TransactionRepository, TransactionWithTags } from "../domain/TransactionRepository";
 
 export class TransactionService {
   constructor(
@@ -25,5 +25,9 @@ export class TransactionService {
     type?: 'EXPENSE' | 'INCOME';
   }): Promise<TransactionWithTags[]> {
     return this.transactionRepository.getTransactions(filters);
+  }
+
+  async getTransactionsPaginated(filters: TransactionFilters): Promise<PaginatedTransactions> {
+    return this.transactionRepository.getTransactionsPaginated(filters);
   }
 }

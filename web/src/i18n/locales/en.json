@@ -10,7 +10,8 @@
     "retry": "Retry",
     "saving": "Saving...",
     "processing": "Processing...",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "no_description": "No description"
   },
   "auth": {
     "login": {
@@ -193,6 +194,22 @@
       "skipped": "skipped",
       "warnings": "Warnings",
       "upload_another": "Upload another PDF"
+    },
+    "rides": {
+      "description": "Import Uber and DiDi trips from your email",
+      "import": "Import",
+      "success": "Created {{created}} expenses ({{skipped}} skipped)",
+      "result_title": "Import completed",
+      "created": "expenses created",
+      "skipped": "skipped",
+      "import_again": "Import again",
+      "date_range": "Date range",
+      "yesterday": "Yesterday",
+      "last_7_days": "Last 7 days",
+      "this_month": "This month",
+      "custom": "Custom",
+      "from": "From",
+      "to": "To"
     }
   },
   "accounts": {

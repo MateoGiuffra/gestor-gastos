@@ -51,6 +51,7 @@ model Transaction {
   date        DateTime         @default(now())
   description String?
   metadata    Json             @default("{}")
+  externalId  String?          @unique @map("external_id")
   tags        Tag[]            @relation("TransactionTags")
   createdAt   DateTime         @default(now()) @map("created_at")
 

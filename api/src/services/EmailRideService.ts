@@ -23,15 +23,6 @@ const config = () => ({
   password: process.env.IMAP_PASSWORD || '',
 });
 
-function hash(s: string): string {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) {
-    h = ((h << 5) - h) + s.charCodeAt(i);
-    h |= 0;
-  }
-  return Math.abs(h).toString(36);
-}
-
 function extractAmount(text: string, pattern: RegExp): number | null {
   const m = text.match(pattern);
   if (!m) return null;
@@ -48,7 +39,7 @@ function stripHtml(html: string): string {
     .trim();
 }
 
-function parseDiDi(html: string, subject: string, emailDate: Date): RideEmail | null {
+function parseDiDi(html: string, subject: string, emailDate: Date, messageId: string): RideEmail | null {
   const amount = extractAmount(html, /Total[\s\S]{0,200}?\$([0-9,]+\.\d{2})/);
   if (!amount) return null;
 
@@ -57,7 +48,7 @@ function parseDiDi(html: string, subject: string, emailDate: Date): RideEmail | 
   const date = dateMatch ? parseDateText(dateMatch[1]) : emailDate.toISOString();
 
   return {
-    id: hash(`didi-${emailDate.toISOString()}-${amount}`),
+    id: messageId,
     sender: 'DiDi',
     subject,
     date: typeof date === 'string' ? date : date.toISOString(),
@@ -66,7 +57,7 @@ function parseDiDi(html: string, subject: string, emailDate: Date): RideEmail | 
   };
 }
 
-function parseUber(html: string, subject: string, emailDate: Date): RideEmail | null {
+function parseUber(html: string, subject: string, emailDate: Date, messageId: string): RideEmail | null {
   const amount = extractAmount(html, /Total[\s\S]{0,200}?ARS(?:\s|&nbsp;)*([0-9,]+\.\d{2})/);
   if (!amount) return null;
 
@@ -77,7 +68,7 @@ function parseUber(html: string, subject: string, emailDate: Date): RideEmail | 
     : emailDate.toISOString();
 
   return {
-    id: hash(`uber-${emailDate.toISOString()}-${amount}`),
+    id: messageId,
     sender: 'Uber',
     subject,
     date,
@@ -188,6 +179,7 @@ export class EmailRideService {
           const html = parsed.html as string | undefined;
           const subject = parsed.subject || '';
           const emailDate = parsed.date || new Date();
+          const messageId = parsed.messageId || `fallback-${uid}-${label}-${emailDate.getTime()}`;
 
           logger.debug({ uid, sender: label, subject, date: emailDate.toISOString() }, `Parsing email`);
 
@@ -197,8 +189,8 @@ export class EmailRideService {
           }
 
           const ride = label === 'DiDi'
-            ? parseDiDi(html, subject, emailDate)
-            : parseUber(html, subject, emailDate);
+            ? parseDiDi(html, subject, emailDate, messageId)
+            : parseUber(html, subject, emailDate, messageId);
 
           if (ride) {
             logger.debug({ ride }, `Parsed OK`);

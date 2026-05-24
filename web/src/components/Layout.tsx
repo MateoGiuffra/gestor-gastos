@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { Grid2X2, LayoutDashboard, LogOut, Upload, WalletCards } from 'lucide-react';
+import { Grid2X2, LayoutDashboard, ListOrdered, LogOut, Upload, WalletCards } from 'lucide-react';
 import React from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import FloatingActionButton from './layout/FloatingActionButton';
@@ -10,6 +10,7 @@ const Layout: React.FC = () => {
 
   const menuItems = [
     { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
+    { icon: ListOrdered, label: 'Movimientos', path: '/transactions' },
     { icon: WalletCards, label: 'Cuentas', path: '/accounts' },
     { icon: Grid2X2, label: 'Categorías', path: '/categories' },
     { icon: Upload, label: 'Importaciones', path: '/import' },

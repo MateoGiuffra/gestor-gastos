@@ -23,6 +23,7 @@ export class SubeController {
       fileName: req.file.originalname,
       userId: user.id,
       accountId,
+
     });
 
     return res.status(201).json(result);

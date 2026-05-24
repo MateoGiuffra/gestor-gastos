@@ -16,7 +16,11 @@ export class AccountService {
   constructor(private readonly accountRepository: AccountRepository) {}
 
   async getAccounts(userId: string): Promise<AccountData[]> {
-    return this.accountRepository.findByUser(userId);
+    let accounts = await this.accountRepository.findByUser(userId);
+    if (accounts.length === 0) {
+      accounts = [await this.createDefaultAccount(userId)];
+    }
+    return accounts;
   }
 
   async createDefaultAccount(userId: string): Promise<AccountData> {

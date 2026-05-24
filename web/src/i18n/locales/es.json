@@ -197,6 +197,22 @@
       "skipped": "ignorados",
       "warnings": "Advertencias",
       "upload_another": "Subir otro PDF"
+    },
+    "rides": {
+      "description": "Importá viajes de Uber y DiDi desde tu mail",
+      "import": "Importar",
+      "success": "Se crearon {{created}} gastos ({{skipped}} ignorados)",
+      "result_title": "Importación completada",
+      "created": "gastos creados",
+      "skipped": "ignorados",
+      "import_again": "Importar de nuevo",
+      "date_range": "Rango de fechas",
+      "yesterday": "Ayer",
+      "last_7_days": "Últimos 7 días",
+      "this_month": "Este mes",
+      "custom": "Personalizado",
+      "from": "Desde",
+      "to": "Hasta"
     }
   },
   "accounts": {

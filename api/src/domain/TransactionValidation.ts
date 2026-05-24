@@ -9,6 +9,7 @@ export const TransactionFieldsSchema = z.object({
   description: z.string().max(2000, "Comment too long").optional(),
   tags: z.array(z.string()).optional(),
   metadata: z.record(z.unknown()).optional(),
+  externalId: z.string().optional(),
 });
 
 export const CreateTransactionSchema = z.object({
